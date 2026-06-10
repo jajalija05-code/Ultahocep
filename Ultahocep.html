@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎉 Happy Birthday, Josephine! 🎉</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #b8e1fc 0%, #7bc5e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .glass-card {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(14px);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            padding: 2rem 1.8rem;
+            border: 1px solid rgba(255,255,245,0.5);
+        }
+        .input-group { margin: 1.2rem 0; }
+        input {
+            width: 100%;
+            background: rgba(255,255,250,0.85);
+            border: none;
+            border-radius: 3rem;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+        }
+        button {
+            background: #2e86ab;
+            border: none;
+            width: 100%;
+            border-radius: 3rem;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        button:hover { background: #1f617e; transform: scale(0.98); }
+        .opt-buttons { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.8rem 0 1rem; }
+        .opt-btn { background: rgba(255,255,245,0.9); color: #0a4c62; border: 1px solid #cfe9ff; }
+        .opt-btn:hover { background: #e1f3fe; transform: translateY(-2px); }
+        .message-area {
+            background: rgba(255,250,225,0.9);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-left: 8px solid #47b5d6;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .gift-box { text-align: center; background: #fff3e0c9; border-radius: 2rem; padding: 1.5rem; margin-top: 1.2rem; }
+        .big-emoji { font-size: 3rem; margin: 0.5rem 0; }
+        .love-white {
+            color: white;
+            text-shadow: 0 0 6px #ffb3d9;
+            display: inline-block;
+            animation: float 2s infinite;
+        }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+        .warning { color: #b93b3b; background: #ffe0e0aa; border-radius: 2rem; padding: 8px; text-align: center; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+<div class="glass-card">
+    <div id="authSection">
+        <h2 style="text-align:center;">🎂✨ siapa yang berulang tahun?</h2>
+        <div class="input-group">
+            <input type="text" id="namaInput" placeholder="Masukkan nama (Josephine / ocep / cecep / asep / joe)">
+        </div>
+        <button id="verifyBtn">👉 buka kejutan ✨</button>
+        <div id="errorMsg" class="warning" style="display: none;">Maaf, hanya untuk Josephine, ocep, cecep, asep, atau Joe.</div>
+    </div>
+    <div id="mainContent" style="display: none;">
+        <h2 style="text-align:center;">🍪 Ohh ternyata my dubai chewy cookie ku~</h2>
+        <h3 style="text-align:center;" id="greetingName"></h3>
+        <p style="text-align:center;">wih sekarang kamu ulang tahun yaa 🎂🥳</p>
+        <div class="opt-buttons">
+            <button id="btnUcapan" class="opt-btn">🎁 1 · Ucapan selamat</button>
+            <button id="btnSyukur" class="opt-btn">💙 2 · Bersyukur kenal kamu</button>
+            <button id="btnHadiah" class="opt-btn">🎀 3 · Hadiah untukmu</button>
+        </div>
+        <div id="dynamicMessage" class="message-area"><p>✨ pilih salah satu tombol di atas ✨</p></div>
+        <div style="text-align:center;"><span class="love-white">🤍🤍🤍</span> <i class="fas fa-gift" style="color:#fff0c0;"></i> <span class="love-white">🤍🤍🤍</span></div>
+    </div>
+</div>
+<script>
+    (function() {
+        const allowedNames = ["josephine", "ocep", "cecep", "asep", "joe"];
+        function shootConfetti() {
+            canvasConfetti({ particleCount: 120, spread: 70, origin: { y: 0.6 }, colors: ['#ffffff', '#8dd0ff', '#ffbb99'] });
+        }
+        const verifyBtn = document.getElementById('verifyBtn');
+        const authDiv = document.getElementById('authSection');
+        const mainDiv = document.getElementById('mainContent');
+        const errorDiv = document.getElementById('errorMsg');
+        const namaInput = document.getElementById('namaInput');
+        const greetingSpan = document.getElementById('greetingName');
+
+        verifyBtn.addEventListener('click', function() {
+            let inputName = namaInput.value.trim().toLowerCase();
+            if (allowedNames.includes(inputName)) {
+                authDiv.style.display = 'none';
+                mainDiv.style.display = 'block';
+                let displayName = inputName.charAt(0).toUpperCase() + inputName.slice(1);
+                greetingSpan.innerHTML = `Haloo ${displayName} ✨`;
+                shootConfetti();
+                setTimeout(() => canvasConfetti({ particleCount: 80, spread: 100 }), 200);
+                errorDiv.style.display = 'none';
+            } else {
+                errorDiv.style.display = 'block';
+                errorDiv.innerText = "Maaf, kode ini hanya untuk Josephine, ocep, cecep, asep, atau Joe. Kamu bukan penerima ya :)";
+            }
+        });
+
+        const btnUcapan = document.getElementById('btnUcapan');
+        const btnSyukur = document.getElementById('btnSyukur');
+        const btnHadiah = document.getElementById('btnHadiah');
+        const dynamicMsg = document.getElementById('dynamicMessage');
+
+        if (btnUcapan) {
+            btnUcapan.addEventListener('click', function() {
+                shootConfetti();
+                dynamicMsg.innerHTML = `<p><strong>🎉 Selamat ulang tahun Josephine! 🎉</strong><br>Semoga di usia baru ini kamu semakin bahagia, sehat selalu, dan segala impianmu cepat tercapai. Terima kasih sudah menjadi teman yang luar biasa. Hari ini adalah harimu, nikmati setiap detiknya! 🥳🎂<br>❤️❤️❤️</p>`;
+            });
+        }
+        if (btnSyukur) {
+            btnSyukur.addEventListener('click', function() {
+                shootConfetti();
+                dynamicMsg.innerHTML = `<p><strong>Josephine, jujur aja aku dikelas 10 ini benar-benar bersyukur bisa kenal sama kamu, bisa jadi teman sebangku kamu, dan bisa jadi teman dekat kamu. Kamu orang nya baik banget bub, kamu selalu ngajarin aku kalo sekiranya aku ga ngerti dalam suatu pelajaran, terutama bahasa inggris, I love you the most ocep. Aku tiba-tiba kepikiran, jangan-jangan kamu itu orang yang selama ini aku minta ke tuhan buat jadi temen deket aku...but i don't know, benar atau ga nya. Aku harap nanti dikelas 11 kita ga kepisah yaa Josephine🥺 makasih banyak udah selalu mau jadi tempat aku cerita, tempat aku meredakan emosi aku, makasih banyak banyakk. Jauh dilubuk hatiku ini, aku bener-bener bersyukur bisa ketemu orang sebaik kamu. Baru kali ini aku ketemu sama orang yang kayak kamu hehe...i love you so much ocepp🩶</strong></p>`;
+            });
+        }
+        if (btnHadiah) {
+            btnHadiah.addEventListener('click', function() {
+                shootConfetti();
+                dynamicMsg.innerHTML = `<div class="gift-box">
+                    <div class="big-emoji">🎁🎀🎉</div>
+                    <h3>aku udah siapin hadiah buat kamu ocep ✨</h3>
+                    <p>nanti ku kasih ke kamu yaa, i hope you'll like it 💝</p>
+                    <div class="big-emoji">🎂🤍🎂</div>
+                    <p>🎁🎈🎁🎈🎁🎈</p>
+                </div>`;
+            });
+        }
+    })();
+</script>
+</body>
+</html>
